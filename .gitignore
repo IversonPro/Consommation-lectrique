@@ -5,5 +5,6 @@ __pycache__/
 mlruns/
 mlartifacts/
 model.joblib
+training-metrics.json
 .pytest_cache/
 .ruff_cache/
