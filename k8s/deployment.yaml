@@ -1,6 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+ feat/role3-k8s-monitoring
 name: conso-api
 labels:
 app: conso-api
@@ -43,3 +44,35 @@ spec:
           port: 8000
         initialDelaySeconds: 15
         periodSeconds: 10
+  name: conso-api
+  labels: { app: conso-api }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: conso-api }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels: { app: conso-api }
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/iversonpro/consommation-lectrique:sha-04347d02ca5c6bb7a3c8ab99338f935836b2fcde
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+            main
