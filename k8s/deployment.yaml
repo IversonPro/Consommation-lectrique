@@ -1,4 +1,4 @@
-﻿apiVersion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
 name: conso-api
@@ -21,7 +21,7 @@ metadata:
 spec:
   containers:
     - name: api
-      image: ghcr.io/OWNER/REPO:latest
+      image: ghcr.io/iversonpro/consommation-lectrique:latest
       ports:
         - containerPort: 8000
       resources:
