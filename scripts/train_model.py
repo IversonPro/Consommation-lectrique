@@ -7,7 +7,6 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
-
 MAX_MAE_KWH = 12.0
 SEED = 42
 ROOT = Path(__file__).resolve().parent.parent

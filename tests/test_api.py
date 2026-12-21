@@ -2,8 +2,15 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
-
 client = TestClient(app)
+
+
+def test_metrics_exposees():
+    # Bug evite : Prometheus n'a plus de donnees, les alertes se taisent
+    client.post("/predict", json={"hour": 18, "temperature": 5, "humidity": 60})
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert "predictions_total" in r.text
 
 
 def test_health():
