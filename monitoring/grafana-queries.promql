@@ -1,0 +1,3 @@
+﻿sum(rate(http_requests_total{job="conso-api"}[1m]))
+histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="conso-api"}[5m])) by (le))
+conso_prediction_kwh_last
