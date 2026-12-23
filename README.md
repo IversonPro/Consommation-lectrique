@@ -8,11 +8,11 @@ Objectif : livrer en moins d'1 heure, sans panne, avec retour arrière en moins 
 ## Équipe et rôles
 | Membre | Rôle |
 |---|---|
-| ... | 1. Git & méthode |
-| ... | 2. Conteneur & CI |
-| ... | 3. Déploiement & supervision |
-| ... | 4. Données & modèle |
-| ... | 5. Tests, diaporama, vidéo |
+| GUIPI-BOPALA  | 1. Git & méthode |
+| BANGARA Fortuné | 2. Conteneur & CI |
+| KOTOKE Dany | 3. Déploiement & supervision |
+| BENGBA Isaac | 4. Données & modèle |
+| PENGUELE Fortune | 5. Tests, diaporama, vidéo |
 
 ## Méthode de travail
 GitHub Flow : une branche par tâche (`feat/...`, `fix/...`), PR relue par un autre membre, merge dans `main`.
