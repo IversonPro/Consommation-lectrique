@@ -1,0 +1,2 @@
+ "MTTR : {0:N1} secondes" -f ((Get-Date) - $t0).TotalSeconds
+MTTR : 65,8 secondes
